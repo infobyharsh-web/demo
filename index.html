@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dhruv &amp; Mokshika · Shubh Vivah · 22 February 2027</title>
+  <meta name="description" content="With the grace of Shri Padmavati Mataji, the Shah family invites you to the wedding of Chi. Dhruv and Chi. Mokshika — Monday, 22 February 2027, Amalsad.">
+  <meta name="theme-color" content="#3a1433">
+
+  <!-- Link preview (WhatsApp / social). After hosting, change og:image to the full URL, e.g. https://your-site.pages.dev/assets/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dhruv weds Mokshika · 22.02.2027">
+  <meta property="og:description" content="શુભ વિવાહ — You are warmly invited to celebrate with the Shah family.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/art/monogram-gold.png">
+  <link rel="preload" as="image" href="assets/photos/full/sam06471.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Farsan&family=Pinyon+Script&family=Rasa:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement, l = null;
+      d.classList.add('js');
+      try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('dm-lang'); } catch (e) {}
+      if (l === 'gu' || l === 'en') { d.setAttribute('data-lang', l); d.lang = l; }
+    })();
+  </script>
+</head>
+<body class="locked">
+
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ═══════════════════════ ENVELOPE ═══════════════════════ -->
+<section id="envelopeScreen" class="envelope-screen" aria-label="Wedding invitation envelope">
+  <div class="env-glow" aria-hidden="true"></div>
+  <div class="env-inner">
+    <img class="env-ganesha" src="assets/art/ganesha-ring-gold.png" alt="Shri Ganesh" width="600" height="599">
+    <p class="mantra-line">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    <p class="env-kicker">
+      <span class="t-en">The wedding invitation of</span>
+      <span class="t-gu">શુભ લગ્નનું આમંત્રણ</span>
+    </p>
+    <h1 class="env-names gold-text">
+      <span class="t-en">Dhruv <i>&amp;</i> Mokshika</span>
+      <span class="t-gu">ધ્રુવ <i>&amp;</i> મોક્ષિકા</span>
+    </h1>
+    <p class="env-date"><span class="t-en">22 · 02 · 2027</span><span class="t-gu">૨૨ · ૦૨ · ૨૦૨૭</span></p>
+
+    <div class="env-float">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <img src="assets/art/monogram-ink.png" alt="" width="600" height="475">
+        <span class="t-en">You are invited</span>
+        <span class="t-gu">આપને સસ્નેહ આમંત્રણ</span>
+      </div>
+      <div class="env-front">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,52 100,0" /></svg>
+        <p class="env-to">
+          <span class="t-en">To,</span><span class="t-gu">સ્નેહી સ્વજનશ્રી,</span>
+          <b class="guest-name" data-default-en="Our dearest family &amp; friends" data-default-gu="આપ સહકુટુંબ">Our dearest family &amp; friends</b>
+        </p>
+      </div>
+      <div class="env-flap">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,58 100,0" /></svg>
+      </div>
+      <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+        <img src="assets/art/monogram-gold.png" alt="" width="600" height="475">
+      </button>
+      <span class="seal-burst" aria-hidden="true"></span>
+    </div>
+    </div>
+
+    <div class="env-actions">
+      <button type="button" class="open-btn" data-open="en">Open Invitation</button>
+      <button type="button" class="open-btn gu" data-open="gu">આમંત્રણ ખોલો</button>
+    </div>
+    <p class="env-hint">
+      <span class="t-en">Tap the seal or choose a language</span>
+      <span class="t-gu">મહોર પર ટેપ કરો અથવા ભાષા પસંદ કરો</span>
+    </p>
+  </div>
+  <div class="env-iris" aria-hidden="true"></div>
+</section>
+
+<!-- ═══════════════════════ FLOATING CONTROLS ═══════════════════════ -->
+<div class="controls" id="controls">
+  <button type="button" class="ctrl lang-toggle" id="langToggle" aria-label="Switch language">
+    <span class="t-en">ગુજરાતી</span><span class="t-gu">English</span>
+  </button>
+  <button type="button" class="ctrl music-toggle" id="musicToggle" aria-label="Play or pause music" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</div>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+<!-- ═══════════════════════ INVITATION ═══════════════════════ -->
+<main id="invite" class="invite">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="toran" data-toran aria-hidden="true"></div>
+    <div class="hero-mantras">
+      <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
+      <span>॥ શ્રી શંખેશ્વર પાર્શ્વનાથાય નમઃ ॥</span>
+      <span>॥ શ્રી પદ્માવતી માતા નમઃ ॥</span>
+    </div>
+    <img class="hero-title" src="assets/art/shubh-vivah-gold.png" alt="શુભ વિવાહ — Shubh Vivah" width="900" height="627">
+
+    <div class="arch-frame">
+      <div class="arch">
+        <img src="assets/photos/full/sam06471.webp" alt="Dhruv and Mokshika" width="1200" height="1800" fetchpriority="high">
+      </div>
+      <span class="arch-ring" aria-hidden="true"></span>
+      <span class="diya-slot left" aria-hidden="true"></span>
+      <span class="diya-slot right" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="hero-names">
+      <span class="t-en"><span class="nm">Dhruv</span><span class="amp">&amp;</span><span class="nm">Mokshika</span></span>
+      <span class="t-gu"><span class="nm">ચિ. ધ્રુવ</span><span class="amp">&amp;</span><span class="nm">ચિ. મોક્ષિકા</span></span>
+    </h2>
+    <p class="hero-date">
+      <span class="t-en">Monday <b>·</b> 22<sup>nd</sup> February 2027</span>
+      <span class="t-gu">સોમવાર <b>·</b> તા. ૨૨/૦૨/૨૦૨૭</span>
+    </p>
+    <p class="hero-place">
+      <span class="t-en">Amalsad · Gujarat</span>
+      <span class="t-gu">અમલસાડ · ગુજરાત</span>
+    </p>
+    <a class="scroll-cue" href="#invitation" aria-label="Scroll down">
+      <span class="t-en">Scroll</span><span class="t-gu">આગળ જુઓ</span>
+      <i aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- INVITATION LETTER -->
+  <section class="sec letter" id="invitation">
+    <div class="paper reveal">
+      <img class="letter-ganesha reveal r-blur" src="assets/art/ganesha-gold.png" alt="" width="376" height="445">
+      <h2 class="sec-title flourished">
+        <span class="t-en">Mangal Parinay</span><span class="t-gu">મંગલ પરિણય</span>
+      </h2>
+
+      <p class="dear reveal">
+        <span class="t-en">Dear</span><span class="t-gu">સ્નેહી સ્વજનશ્રી,</span>
+        <b class="guest-name" data-default-en="family &amp; friends," data-default-gu="">family &amp; friends,</b>
+      </p>
+
+      <p class="t-en jj reveal">Jai Jinendra from the late Shri Rasiklal Mohanlal Shah &amp; the late Smt. Kantaben Rasiklal Shah of Vaso.</p>
+      <p class="t-gu jj reveal">વસો ગામ નિવાસી સ્વ. રસિકલાલ મોહનલાલ શાહ તથા સ્વ. કાંતાબેન રસિકલાલ શાહના જય જિનેન્દ્ર વાંચશોજી…</p>
+
+      <p class="t-en reveal">With warm <i>pranam</i>, <b>Smt. Rupalben &amp; Shri Rakeshkumar Rasiklal Shah</b> (now of Karamsad) are delighted to share that, by the boundless grace of our Kuldevi <b>Shri Padmavati Mataji</b>, the wedding of our beloved son</p>
+      <p class="t-gu reveal">(હાલ કરમસદ) નિવાસી <b>અ.સૌ. રૂપલબેન તથા શ્રી રાકેશકુમાર રસીકલાલ શાહ</b>ના પ્રણામ. સહર્ષ જણાવવાનું કે <b>અમારી કુળદેવી શ્રી પદ્માવતી માતાજીની</b> અસીમ કૃપાથી અમારા સુપુત્ર</p>
+
+      <div class="couple-block reveal">
+        <img class="figure groom" src="assets/art/groom-ink.png" alt="" width="490" height="730">
+        <div class="couple-names">
+          <p class="cn"><span class="t-en">Chi. Dhruv</span><span class="t-gu">ચિ. ધ્રુવ</span></p>
+          <p class="cn-weds"><span class="t-en">weds</span><span class="t-gu">ના શુભ લગ્ન</span></p>
+          <p class="cn"><span class="t-en">Chi. Mokshika</span><span class="t-gu">ચિ. મોક્ષિકા</span></p>
+        </div>
+        <img class="figure bride" src="assets/art/bride-ink.png" alt="" width="460" height="754">
+      </div>
+
+      <p class="t-en reveal">daughter of <b>the late Smt. Anitaben &amp; Shri Amishkumar Manharlal Shah</b> of Bilimora, has been fixed for <b>Monday, 22 February 2027</b> <span class="muted">(Samvat 2083, Maha Vad 2)</span>.</p>
+      <p class="t-gu reveal">બિલીમોરા નિવાસી <b>સ્વ. અનીતાબેન તથા શ્રી અમિષકુમાર મનહરલાલ શાહની</b> સુપુત્રી સાથે <b>સંવત ૨૦૮૩ ના મહા વદ ૨ ને સોમવાર, તા. ૨૨.૦૨.૨૦૨૭</b>ના શુભદિને નિરધાર્યા છે.</p>
+
+      <p class="t-en closing-line reveal">We warmly request you to grace this auspicious occasion and bless the newlyweds with your presence.</p>
+      <p class="t-gu closing-line reveal">તો, આ શુભ પ્રસંગે નવદંપતિને આશીર્વાદ આપ પધારી શોભામાં અભિવૃદ્ધિ કરશોજી.</p>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-sec" id="countdown">
+    <img class="cd-bg" data-parallax="0.07" src="assets/photos/full/sam06546.webp" alt="" loading="lazy" width="1200" height="1800">
+    <div class="cd-inner">
+      <p class="eyebrow light reveal"><span class="t-en">Counting down to</span><span class="t-gu">શુભ ઘડીને હવે બાકી</span></p>
+      <h2 class="cd-title"><span class="t-en">Hast Melap</span><span class="t-gu">હસ્ત મેળાપ</span></h2>
+      <div class="cd-grid stagger" id="cdGrid" role="timer" aria-live="off">
+        <div class="cd-cell"><b data-cd="d">00</b><span class="t-en">Days</span><span class="t-gu">દિવસ</span></div>
+        <div class="cd-cell"><b data-cd="h">00</b><span class="t-en">Hours</span><span class="t-gu">કલાક</span></div>
+        <div class="cd-cell"><b data-cd="m">00</b><span class="t-en">Minutes</span><span class="t-gu">મિનિટ</span></div>
+        <div class="cd-cell"><b data-cd="s">00</b><span class="t-en">Seconds</span><span class="t-gu">સેકન્ડ</span></div>
+      </div>
+      <p class="cd-done" hidden><span class="t-en">Just married! Thank you for your blessings.</span><span class="t-gu">શુભ લગ્ન સંપન્ન! આપના આશીર્વાદ બદલ આભાર.</span></p>
+      <p class="cd-foot reveal r-fade"><span class="t-en">22 February 2027 · 12:39 PM</span><span class="t-gu">તા. ૨૨.૦૨.૨૦૨૭ · બપોરે ૧૨:૩૯</span></p>
+    </div>
+  </section>
+
+  <!-- DAY 1 -->
+  <section class="sec day day-1" id="day1">
+    <div class="day-banner reveal">
+      <div class="frame"><img data-parallax="0.06" src="assets/photos/full/sam06614.webp" alt="Dhruv and Mokshika under a sandstone arch" loading="lazy" width="1200" height="1800"></div>
+      <div class="day-badge">
+        <span class="t-en">Day One</span><span class="t-gu">પ્રથમ દિવસ</span>
+        <strong><span class="t-en">21</span><span class="t-gu">૨૧</span></strong>
+        <span class="t-en">Feb 2027</span><span class="t-gu">ફેબ્રુ. ૨૦૨૭</span>
+      </div>
+    </div>
+
+    <p class="eyebrow reveal"><span class="t-en">The auspicious beginnings</span><span class="t-gu">શુભ શરૂઆત</span></p>
+    <h2 class="sec-title flourished reveal"><span class="t-en">Mangalik Prasango</span><span class="t-gu">માંગલિક પ્રસંગો</span></h2>
+    <p class="day-date reveal">
+      <span class="t-en">Sunday, 21 February 2027<br><small>Samvat 2083 · Maha Vad 1</small></span>
+      <span class="t-gu">સંવત ૨૦૮૩ ના મહાવદ ૧ ને રવિવાર,<br>તા. ૨૧.૦૨.૨૦૨૭ ના શુભદિને</span>
+    </p>
+
+    <ol class="timeline">
+      <li class="event reveal">
+        <div class="ev-icon"><img src="assets/art/ganesha-ink.png" alt="" width="376" height="445" loading="lazy"></div>
+        <div class="ev-body">
+          <h3><span class="t-en">Ganesh Sthapana</span><span class="t-gu">ગણેશ સ્થાપના</span></h3>
+          <p class="ev-time"><span class="t-en">9:30 AM</span><span class="t-gu">સવારે ૯:૩૦ કલાકે</span></p>
+          <p class="ev-desc"><span class="t-en">We begin by inviting Vighnaharta Shri Ganesh to bless every celebration ahead.</span><span class="t-gu">વિઘ્નહર્તા શ્રી ગણેશજીના આશીર્વાદ સાથે શુભ પ્રસંગોની મંગલ શરૂઆત.</span></p>
+        </div>
+      </li>
+      <li class="event reveal">
+        <div class="ev-icon"><img src="assets/art/mandap-ink.png" alt="" width="185" height="295" loading="lazy"></div>
+        <div class="ev-body">
+          <h3><span class="t-en">Mandap Muhurat</span><span class="t-gu">મંડપ મુહૂર્ત</span></h3>
+          <p class="ev-time"><span class="t-en">10:00 AM</span><span class="t-gu">સવારે ૧૦:૦૦ કલાકે</span></p>
+          <p class="ev-desc"><span class="t-en">The wedding canopy is raised at the auspicious hour.</span><span class="t-gu">શુભ ઘડીએ લગ્નમંડપનું મંગલ રોપણ.</span></p>
+        </div>
+      </li>
+      <li class="event reveal">
+        <div class="ev-icon"><img src="assets/art/pithi-ink.png" alt="" width="293" height="300" loading="lazy"></div>
+        <div class="ev-body">
+          <h3><span class="t-en">Pithi</span><span class="t-gu">પીઠી</span></h3>
+          <p class="ev-time"><span class="t-en">11:00 AM</span><span class="t-gu">સવારે ૧૧:૦૦ કલાકે</span></p>
+          <p class="ev-desc"><span class="t-en">Turmeric, laughter and haldi-yellow hugs for the groom.</span><span class="t-gu">હળદરનો રંગ, હાસ્યની છોળો અને સ્નેહની મીઠાશ.</span></p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="venue-chip reveal">
+      <span class="pin" aria-hidden="true"></span>
+      <div>
+        <p class="vc-label"><span class="t-en">At our residence</span><span class="t-gu">અમારા નિવાસ સ્થાને</span></p>
+        <p class="vc-addr">
+          <span class="t-en">A/18 “Kalpavruksh”, Kanthshil Park-1, Opp. J.V. Patel I.T.I., Anand–Sojitra Road, Karamsad, Anand – 388325</span>
+          <span class="t-gu">એ/૧૮ “કલ્પવૃક્ષ”, કંઠશીલ પાર્ક-૧, જે.વી.પટેલ આઈ.ટી.આઈ ની સામે, આણંદ-સોજીત્રા રોડ, કરમસદ, આણંદ-૩૮૮૩૨૫.</span>
+        </p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Kanthshil+Park+-+1/@22.5406425,72.9167578,19z/data=!4m6!3m5!1s0x395e4d12dee103ed:0x8e2782b02c6a2aa!8m2!3d22.540616!4d72.9168133!16s%2Fg%2F11qnjm9km5">
+          <span class="t-en">View map</span><span class="t-gu">નકશો જુઓ</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARBA NIGHT -->
+  <section class="garba-night" id="garba">
+    <div class="lights" data-lights data-io aria-hidden="true"></div>
+    <div class="dandiya" data-io aria-hidden="true"><i></i><i></i></div>
+    <p class="eyebrow light reveal"><span class="t-en">Rhythm &amp; colour</span><span class="t-gu">ઢોલ, તાલ અને રંગની સાંજ</span></p>
+    <h2 class="sec-title light reveal"><span class="t-en">Garba Night</span><span class="t-gu">ગરબાની રમઝટ</span></h2>
+
+    <blockquote class="poem reveal">
+      <p lang="gu">ઢોલના નાદે ગુંજશે આંગણું,<br>તાલીઓના તાલે રંગ જામશે,<br>સ્નેહીજનોના સંગાથે,<br>ગરબાની રમઝટનો અનેરો માહોલ સર્જાશે.</p>
+      <p class="t-en translation">The courtyard will echo to the beat of the dhol, every clap will deepen the colours — and with all our loved ones together, the whirl of Garba will create a magic all its own.</p>
+    </blockquote>
+
+    <div class="dancers reveal r-scale" aria-hidden="true">
+      <img src="assets/art/garba-gold.png" alt="" width="429" height="357" loading="lazy">
+      <img src="assets/art/garba-gold.png" alt="" width="429" height="357" loading="lazy" class="flip">
+    </div>
+
+    <div class="night-cards stagger">
+      <article class="night-card">
+        <img src="assets/art/garba-ivory.png" alt="" width="429" height="357" loading="lazy">
+        <h3><span class="t-en">Garba</span><span class="t-gu">ગરબા</span></h3>
+        <p class="ev-time"><span class="t-en">4:30 PM</span><span class="t-gu">બપોરે ૪:૩૦ કલાકે</span></p>
+      </article>
+      <article class="night-card">
+        <img src="assets/art/thali-ivory.png" alt="" width="450" height="211" loading="lazy">
+        <h3><span class="t-en">Swaruchi Bhojan</span><span class="t-gu">સ્વરૂચી ભોજન</span></h3>
+        <p class="ev-time"><span class="t-en">6:00 PM</span><span class="t-gu">સાંજે ૬:૦૦ કલાકે</span></p>
+      </article>
+    </div>
+
+    <div class="venue-chip dark reveal">
+      <span class="pin" aria-hidden="true"></span>
+      <div>
+        <p class="vc-label"><span class="t-en">Bhojan venue</span><span class="t-gu">ભોજન સ્થળ</span></p>
+        <p class="vc-addr">
+          <span class="t-en">Visha Oswal Jain Kelavani Mandal, beside I.B. Patel Gujarati School, Nana Bazaar, V.V. Nagar, Anand</span>
+          <span class="t-gu">વિશા ઓશવાલ જૈન કેળવણી મંડળ, આઈ.બી.પટેલ ગુજરાતી શાળાની બાજુમાં, નાનાબજાર, વિ.વિ.નગર, આણંદ.</span>
+        </p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Sheth+Shree+Manilal+Chunilal+visha+oshwal+jain+hostel/@22.5525392,72.9321729,19z/data=!3m1!4b1!4m6!3m5!1s0x395e4e7716c51e79:0xe88977b210ca4f25!8m2!3d22.5525392!4d72.9321729!16s%2Fg%2F11bwc81sd0">
+          <span class="t-en">View map</span><span class="t-gu">નકશો જુઓ</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="sec day day-2" id="day2">
+    <div class="toran small" data-toran aria-hidden="true"></div>
+    <div class="day-banner reveal">
+      <div class="frame"><img data-parallax="0.06" src="assets/photos/full/sam06492.webp" alt="Dhruv and Mokshika, forehead to forehead" loading="lazy" width="1200" height="1800"></div>
+      <div class="day-badge maroon">
+        <span class="t-en">Day Two</span><span class="t-gu">બીજો દિવસ</span>
+        <strong><span class="t-en">22</span><span class="t-gu">૨૨</span></strong>
+        <span class="t-en">Feb 2027</span><span class="t-gu">ફેબ્રુ. ૨૦૨૭</span>
+      </div>
+    </div>
+
+    <p class="eyebrow reveal"><span class="t-en">The wedding day</span><span class="t-gu">લગ્નનો શુભ દિવસ</span></p>
+    <h2 class="sec-title flourished reveal"><span class="t-en">Shubh Lagna</span><span class="t-gu">શુભ લગ્ન</span></h2>
+    <p class="day-date reveal">
+      <span class="t-en">Monday, 22 February 2027<br><small>Samvat 2083 · Maha Vad 2</small></span>
+      <span class="t-gu">સંવત ૨૦૮૩ ના મહાવદ ૨ ને સોમવાર,<br>તા. ૨૨.૦૨.૨૦૨૭ ના શુભદિને</span>
+    </p>
+
+    <ol class="timeline">
+      <li class="event reveal">
+        <div class="ev-icon"><img src="assets/art/baraat-ink.png" alt="" width="266" height="303" loading="lazy"></div>
+        <div class="ev-body">
+          <h3><span class="t-en">Jaan Prasthan</span><span class="t-gu">જાન પ્રસ્થાન</span></h3>
+          <p class="ev-time"><span class="t-en">3:30 AM <small>(early morning)</small></span><span class="t-gu">સવારે ૩:૩૦ કલાકે</span></p>
+          <p class="ev-desc"><span class="t-en">With dhol and shehnai, the groom’s baraat sets off for the wedding.</span><span class="t-gu">ઢોલ-શરણાઈના સૂરો સાથે વરરાજાની જાનનું પ્રસ્થાન.</span></p>
+        </div>
+      </li>
+      <li class="event feature reveal">
+        <div class="ev-icon"><img src="assets/art/handshake-ink.png" alt="" width="512" height="197" loading="lazy"></div>
+        <div class="ev-body">
+          <h3><span class="t-en">Hast Melap</span><span class="t-gu">હસ્ત મેળાપ</span></h3>
+          <div class="scratch" id="scratch">
+            <p class="ev-time big"><span class="t-en">12:39 PM</span><span class="t-gu">બપોરે ૧૨:૩૯ કલાકે</span></p>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <p class="scratch-hint"><span class="t-en">Scratch the gold to reveal the muhurat ✨</span><span class="t-gu">સોનેરી પડ ઘસીને શુભ મુહૂર્ત જુઓ ✨</span></p>
+          <p class="ev-desc"><span class="t-en">At the auspicious muhurat — two hands, two hearts and two families become one.</span><span class="t-gu">શુભ મુહૂર્તે બે હાથ, બે હૃદય અને બે પરિવારનું પવિત્ર મિલન.</span></p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="venue-card reveal r-scale">
+      <img class="vc-hands" src="assets/art/hands-gold.png" alt="" width="600" height="367" loading="lazy">
+      <p class="vc-label"><span class="t-en">Wedding venue</span><span class="t-gu">શુભ લગ્ન સ્થળ</span></p>
+      <h3><span class="t-en">Maheta Wadi</span><span class="t-gu">મહેતા વાડી</span></h3>
+      <p class="vc-addr">
+        <span class="t-en">Akshat Charitable Trust Complex,<br>Behind Nilkanth Mahadev Mandir,<br>Amalsad – 396310</span>
+        <span class="t-gu">અક્ષત ચેરીટેબલ ટ્રસ્ટ સંકુલ,<br>નિલકંઠ મહાદેવ મંદિર પાછળ,<br>અમલસાડ - ૩૯૬૩૧૦.</span>
+      </p>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Maheta+Wadi%2C+Akshat+Charitable+Trust%2C+Nilkanth+Mahadev+Mandir%2C+Amalsad+396310">
+        <span class="t-en">View map</span><span class="t-gu">નકશો જુઓ</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec gallery-sec" id="gallery">
+    <p class="eyebrow reveal"><span class="t-en">Before the big day</span><span class="t-gu">લગ્ન પહેલાંની યાદો</span></p>
+    <h2 class="sec-title flourished reveal"><span class="t-en">Our Story in Frames</span><span class="t-gu">અમારી યાદગાર પળો</span></h2>
+
+    <div class="polaroids" data-io aria-hidden="true">
+      <figure style="--r:-8deg"><img src="assets/photos/thumb/sam06924.webp" alt="" loading="lazy" width="480" height="720"><figcaption>chai &amp; chats</figcaption></figure>
+      <figure style="--r:3deg"><img src="assets/photos/thumb/sam06481.webp" alt="" loading="lazy" width="480" height="720"><figcaption>forever us</figcaption></figure>
+      <figure style="--r:9deg"><img src="assets/photos/thumb/sam06675.webp" alt="" loading="lazy" width="480" height="720"><figcaption>running to you</figcaption></figure>
+    </div>
+
+    <div class="chips stagger" role="tablist" aria-label="Filter photos">
+      <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true"><span class="t-en">All</span><span class="t-gu">બધી</span></button>
+      <button type="button" class="chip" data-filter="ghat" role="tab" aria-selected="false"><span class="t-en">Ghats &amp; Domes</span><span class="t-gu">ઘાટ અને ઘુમ્મટ</span></button>
+      <button type="button" class="chip" data-filter="river" role="tab" aria-selected="false"><span class="t-en">Riverside</span><span class="t-gu">નદી કિનારે</span></button>
+      <button type="button" class="chip" data-filter="cafe" role="tab" aria-selected="false"><span class="t-en">Café Days</span><span class="t-gu">કૅફેની વાતો</span></button>
+    </div>
+
+    <div class="masonry" id="gallery-grid">
+      <a href="assets/photos/full/sam06492.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06492.webp" alt="Dhruv and Mokshika at the temple ghat" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06575.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06575.webp" alt="Under the sandstone dome" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06614.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06614.webp" alt="Framed by the arch" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06546.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06546.webp" alt="On the ghat steps" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06433.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06433.webp" alt="The temple ghat" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06465.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06465.webp" alt="Walking hand in hand" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06467.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06467.webp" alt="Smiles by the temple" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06481.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06481.webp" alt="A tender moment" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06533.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06533.webp" alt="By the water" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06562.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06562.webp" alt="On the ghat" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06618.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06618.webp" alt="In black and white" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06471.webp" data-cat="ghat"><img src="assets/photos/thumb/sam06471.webp" alt="Embrace beneath the dome" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06675.webp" data-cat="river"><img src="assets/photos/thumb/sam06675.webp" alt="Running together on the riverfront" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06698.webp" data-cat="river"><img src="assets/photos/thumb/sam06698.webp" alt="Under the trees" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06642.webp" data-cat="river"><img src="assets/photos/thumb/sam06642.webp" alt="A riverside stroll" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06751.webp" data-cat="river"><img src="assets/photos/thumb/sam06751.webp" alt="Side by side" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06824.webp" data-cat="river"><img src="assets/photos/thumb/sam06824.webp" alt="By the red brick hut" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06809.webp" data-cat="river"><img src="assets/photos/thumb/sam06809.webp" alt="Lazing on the grass" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06820.webp" data-cat="river"><img src="assets/photos/thumb/sam06820.webp" alt="The little brick house" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06924.webp" data-cat="cafe"><img src="assets/photos/thumb/sam06924.webp" alt="Laughing over dessert" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06888.webp" data-cat="cafe"><img src="assets/photos/thumb/sam06888.webp" alt="Against the brick wall" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06850.webp" data-cat="cafe"><img src="assets/photos/thumb/sam06850.webp" alt="Fun on the lawn" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/sam06932.webp" data-cat="cafe"><img src="assets/photos/thumb/sam06932.webp" alt="Café conversations" loading="lazy" width="720" height="480"></a>
+      <a href="assets/photos/full/sam06960.webp" data-cat="cafe"><img src="assets/photos/thumb/sam06960.webp" alt="At the café" loading="lazy" width="480" height="720"></a>
+      <a href="assets/photos/full/img_4338.webp" data-cat="cafe"><img src="assets/photos/thumb/img_4338.webp" alt="Table for two" loading="lazy" width="720" height="540"></a>
+    </div>
+    <button type="button" class="more-btn" id="moreBtn" hidden>
+      <span class="t-en">View all photos</span><span class="t-gu">બધી તસવીરો જુઓ</span> <b id="moreCount"></b>
+    </button>
+  </section>
+
+  <!-- FAMILY -->
+  <section class="sec family" id="family">
+    <p class="eyebrow reveal"><span class="t-en">With love</span><span class="t-gu">સ્નેહાધીન</span></p>
+    <h2 class="sec-title flourished reveal"><span class="t-en">Our Family</span><span class="t-gu">અમારો પરિવાર</span></h2>
+    <p class="family-head reveal"><span class="t-en">Late Shri Rasiklal Mohanlal Shah Parivar</span><span class="t-gu">સ્વ. રસિકલાલ મોહનલાલ શાહ પરિવાર</span></p>
+
+    <div class="family-card reveal">
+      <h3><span class="t-en">Snehadhin</span><span class="t-gu">❖ સ્નેહાધીન ❖</span></h3>
+      <ul class="names two-col stagger">
+        <li><span class="t-en">Late Rajnikant Rasiklal Shah</span><span class="t-gu">સ્વ. રજનીકાંત રસીકલાલ શાહ</span></li>
+        <li><span class="t-en">Shri Maheshkumar Rasiklal Shah</span><span class="t-gu">શ્રી મહેશકુમાર રસીકલાલ શાહ</span></li>
+        <li><span class="t-en">Shri Shashikant Rasiklal Shah</span><span class="t-gu">શ્રી શશીકાંત રસીકલાલ શાહ</span></li>
+        <li><span class="t-en">Late Kamleshkumar Rasiklal Shah</span><span class="t-gu">સ્વ. કમલેશકુમાર રસીકલાલ શાહ</span></li>
+        <li><span class="t-en">Jigar Rajnikant Shah</span><span class="t-gu">જીગર રજનીકાંત શાહ</span></li>
+        <li><span class="t-en">Nirmal Rajnikant Shah</span><span class="t-gu">નિર્મલ રજનીકાંત શાહ</span></li>
+        <li><span class="t-en">Hardik Shashikantbhai Shah</span><span class="t-gu">હાર્દિક શશીકાંતભાઈ શાહ</span></li>
+        <li><span class="t-en">Harsh Kamleshkumar Shah</span><span class="t-gu">હર્ષ કમલેશકુમાર શાહ</span></li>
+        <li><span class="t-en">Jay Kamleshkumar Shah</span><span class="t-gu">જય કમલેશકુમાર શાહ</span></li>
+        <li><span class="t-en">Yash Rakeshkumar Shah</span><span class="t-gu">યશ રાકેશકુમાર શાહ</span></li>
+      </ul>
+    </div>
+
+    <img class="family-flute reveal" src="assets/art/flute-ink.png" alt="" width="392" height="629" loading="lazy">
+
+    <div class="family-card reveal">
+      <h3><span class="t-en">Darshanabhilashi</span><span class="t-gu">❖ દર્શનાભિલાષી ❖</span></h3>
+      <p class="family-sub t-en">Eagerly awaiting your presence</p>
+      <ul class="names two-col stagger">
+        <li><span class="t-en">Late Smitaben Rajnikantbhai Shah</span><span class="t-gu">સ્વ. સ્મિતાબેન રજનીકાંતભાઈ શાહ</span></li>
+        <li><span class="t-en">Smt. Jayshreeben Shashikantbhai Shah</span><span class="t-gu">અ.સૌ. જયશ્રીબેન શશીકાંતભાઈ શાહ</span></li>
+        <li><span class="t-en">Gangaswarup Manishaben Kamleshkumar Shah</span><span class="t-gu">ગં.સ્વ. મનીષાબેન કમલેશકુમાર શાહ</span></li>
+        <li><span class="t-en">Smt. Kaveriben Jigarkumar Shah</span><span class="t-gu">અ.સૌ. કાવેરીબેન જીગરકુમાર શાહ</span></li>
+        <li><span class="t-en">Smt. Minakshiben Nirmalkumar Shah</span><span class="t-gu">અ.સૌ. મીનાક્ષીબેન નિર્મલકુમાર શાહ</span></li>
+        <li><span class="t-en">Smt. Jharnaben Hardikkumar Shah</span><span class="t-gu">અ.સૌ. ઝરણાબેન હાર્દિકકુમાર શાહ</span></li>
+        <li><span class="t-en">Smt. Donilben Harshkumar Shah</span><span class="t-gu">અ.સૌ. ડોનીલબેન હર્ષકુમાર શાહ</span></li>
+        <li><span class="t-en">Smt. Namrataben Jaykumar Shah</span><span class="t-gu">અ.સૌ. નમ્રતાબેન જયકુમાર શાહ</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAHUKO (kids' note) -->
+  <section class="sec tahuko-sec" id="tahuko">
+    <div class="tahuko reveal">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="doodle balloon b1" aria-hidden="true"></span>
+      <span class="doodle balloon b2" aria-hidden="true"></span>
+      <span class="doodle star" aria-hidden="true">★</span>
+      <h2><span class="t-en">Tahuko!</span><span class="t-gu">❖ ટહુકો ❖</span></h2>
+      <p class="t-en kid-sub">a little note from the little ones</p>
+      <p class="kid t-gu">કંકુ છાંટણા પાઠવી કંકોત્રી,<br>આપ સ્નેહથી સ્વીકારજો,<br>પ્રસંગ આપનો સમજી<br>અમારા આંગણે દીપાવજો,<br>માલા કાકાના લગ્નમાં<br><b>જલુલ જલુલથી પધારશો…</b></p>
+      <p class="kid t-en">We’re sending you this kumkum-sprinkled kankotri — please accept it with love, treat this celebration as your very own and light up our home!<br><b>Pleeease come to our Kaka’s wedding — you must, you must!</b></p>
+      <p class="kid-sign"><span class="t-en">— Parshva, Darsh, Harshil, Jisha &amp; Nishvi</span><span class="t-gu">— પાર્શ્વ, દર્શ, હર્ષિલ, જિશા, નિશવી.</span></p>
+    </div>
+  </section>
+
+  <!-- VENUES + RSVP -->
+  <section class="sec rsvp-sec" id="rsvp">
+    <p class="eyebrow reveal"><span class="t-en">Kindly respond</span><span class="t-gu">આપનો પ્રતિભાવ</span></p>
+    <h2 class="sec-title flourished reveal"><span class="t-en">Will you join us?</span><span class="t-gu">આપ પધારશો ને?</span></h2>
+
+    <div class="venues stagger">
+      <a class="venue-mini" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Kanthshil+Park+-+1/@22.5406425,72.9167578,19z/data=!4m6!3m5!1s0x395e4d12dee103ed:0x8e2782b02c6a2aa!8m2!3d22.540616!4d72.9168133!16s%2Fg%2F11qnjm9km5">
+        <img src="assets/art/mandap-gold.png" alt="" width="185" height="295" loading="lazy">
+        <b><span class="t-en">Residence</span><span class="t-gu">નિવાસ સ્થાન</span></b>
+        <small><span class="t-en">Karamsad · 21 Feb</span><span class="t-gu">કરમસદ · ૨૧ ફેબ્રુ.</span></small>
+      </a>
+      <a class="venue-mini" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Sheth+Shree+Manilal+Chunilal+visha+oshwal+jain+hostel/@22.5525392,72.9321729,19z/data=!3m1!4b1!4m6!3m5!1s0x395e4e7716c51e79:0xe88977b210ca4f25!8m2!3d22.5525392!4d72.9321729!16s%2Fg%2F11bwc81sd0">
+        <img src="assets/art/thali-gold.png" alt="" width="450" height="211" loading="lazy">
+        <b><span class="t-en">Bhojan</span><span class="t-gu">ભોજન સ્થળ</span></b>
+        <small><span class="t-en">V.V. Nagar · 21 Feb</span><span class="t-gu">વિ.વિ.નગર · ૨૧ ફેબ્રુ.</span></small>
+      </a>
+      <a class="venue-mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Maheta+Wadi%2C+Akshat+Charitable+Trust%2C+Nilkanth+Mahadev+Mandir%2C+Amalsad+396310">
+        <img src="assets/art/handshake-gold.png" alt="" width="512" height="197" loading="lazy">
+        <b><span class="t-en">Wedding</span><span class="t-gu">લગ્ન સ્થળ</span></b>
+        <small><span class="t-en">Amalsad · 22 Feb</span><span class="t-gu">અમલસાડ · ૨૨ ફેબ્રુ.</span></small>
+      </a>
+    </div>
+
+    <form class="rsvp-form reveal" id="rsvpForm" novalidate>
+      <label class="field">
+        <span><span class="t-en">Your name</span><span class="t-gu">આપનું નામ</span></span>
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <div class="field">
+        <span><span class="t-en">Number of guests</span><span class="t-gu">વ્યક્તિ સંખ્યા</span></span>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+          <output name="count" id="guestCount">2</output>
+          <button type="button" data-step="1" aria-label="More guests">+</button>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend><span class="t-en">I’ll be there for</span><span class="t-gu">હું હાજરી આપીશ</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" name="ev" value="day1" checked><span><span class="t-en">Mangalik Prasango</span><span class="t-gu">માંગલિક પ્રસંગો</span></span></label>
+          <label><input type="checkbox" name="ev" value="garba" checked><span><span class="t-en">Garba &amp; Bhojan</span><span class="t-gu">ગરબા અને ભોજન</span></span></label>
+          <label><input type="checkbox" name="ev" value="jaan"><span><span class="t-en">Jaan Prasthan</span><span class="t-gu">જાન પ્રસ્થાન</span></span></label>
+          <label><input type="checkbox" name="ev" value="lagna" checked><span><span class="t-en">Shubh Lagna</span><span class="t-gu">શુભ લગ્ન</span></span></label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span><span class="t-en">A blessing for the couple <small>(optional)</small></span><span class="t-gu">નવદંપતિ માટે શુભેચ્છા <small>(વૈકલ્પિક)</small></span></span>
+        <textarea name="msg" rows="3"></textarea>
+      </label>
+      <p class="form-error" id="formError" hidden><span class="t-en">Please enter your name.</span><span class="t-gu">કૃપા કરી આપનું નામ લખો.</span></p>
+      <div class="send-row">
+        <button type="submit" class="btn wa" data-to="919824662603">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+          <span><span class="t-en">Send to Rakeshbhai</span><span class="t-gu">રાકેશભાઈને મોકલો</span></span>
+        </button>
+        <button type="submit" class="btn wa alt" data-to="919574125603">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+          <span><span class="t-en">Send to Yash</span><span class="t-gu">યશને મોકલો</span></span>
+        </button>
+      </div>
+      <p class="form-note"><span class="t-en">Opens WhatsApp with your reply ready to send.</span><span class="t-gu">આપનો જવાબ WhatsApp માં તૈયાર થઈ જશે.</span></p>
+    </form>
+
+    <div class="quick-actions stagger">
+      <button type="button" class="qa" id="addCal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm12 8v10H5V10h14Zm-8 2v3H8v2h3v3h2v-3h3v-2h-3v-3h-2Z"/></svg>
+        <span class="t-en">Add to calendar</span><span class="t-gu">કેલેન્ડરમાં ઉમેરો</span>
+      </button>
+      <a class="qa" href="assets/kankotri.pdf" download="Dhruv-Mokshika-Kankotri.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM5 18h14v2H5v-2Z"/></svg>
+        <span class="t-en">Printed kankotri</span><span class="t-gu">કંકોત્રી (PDF)</span>
+      </a>
+      <button type="button" class="qa" id="shareBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16Z"/></svg>
+        <span class="t-en">Share</span><span class="t-gu">શેર કરો</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="closing">
+    <div class="toran small" data-toran aria-hidden="true"></div>
+    <div class="closing-photo reveal">
+      <img data-parallax="0.05" src="assets/photos/full/sam06675.webp" alt="Dhruv and Mokshika running hand in hand" loading="lazy" width="1200" height="1800">
+    </div>
+    <img class="closing-mono reveal r-blur" src="assets/art/monogram-gold.png" alt="Dhruv &amp; Mokshika monogram" width="600" height="475" loading="lazy">
+    <p class="closing-quote reveal">
+      <span class="t-en">Your presence is the blessing<br>we look forward to the most</span>
+      <span class="t-gu">આપની હાજરી એ જ<br>અમારા માટે સૌથી મોટા આશીર્વાદ</span>
+    </p>
+    <button type="button" class="btn bless reveal" id="blessBtn">
+      <span aria-hidden="true">🌼</span>
+      <span class="t-en">Shower your blessings</span><span class="t-gu">આશીર્વાદની પુષ્પવર્ષા કરો</span>
+    </button>
+
+    <div class="nimantrak reveal">
+      <p class="vc-label"><span class="t-en">❖ Nimantrak ❖</span><span class="t-gu">❖ નિમંત્રક ❖</span></p>
+      <h3><span class="t-en">Shri Rakeshkumar Rasiklal Shah</span><span class="t-gu">શ્રી રાકેશકુમાર રસીકલાલ શાહ</span></h3>
+      <p class="nim-addr">
+        <span class="t-en">A/18 “Kalpavruksh”, Kanthshil Park-1, Opp. J.V. Patel I.T.I.,<br>Anand–Sojitra Road, Karamsad, Anand – 388325</span>
+        <span class="t-gu">એ/૧૮ “કલ્પવૃક્ષ”, કંઠશીલ પાર્ક-૧, જે.વી.પટેલ આઈ.ટી.આઈ ની સામે,<br>આણંદ-સોજીત્રા રોડ, કરમસદ, આણંદ-૩૮૮૩૨૫.</span>
+      </p>
+      <div class="phones">
+        <a href="tel:+919824662603"><span class="t-en">Rakesh · 98246 62603</span><span class="t-gu">રાકેશ · ૯૮૨૪૬૬૨૬૦૩</span></a>
+        <a href="tel:+919574125603"><span class="t-en">Yash · 95741 25603</span><span class="t-gu">યશ · ૯૫૭૪૧૨૫૬૦૩</span></a>
+      </div>
+    </div>
+    <p class="footer-note">Dhruv <span aria-hidden="true">♥</span> Mokshika · 22.02.2027</p>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <button type="button" class="lb-nav prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-nav next" aria-label="Next photo">›</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
